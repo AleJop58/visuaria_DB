@@ -1,0 +1,1055 @@
+{
+  "modelName": "Visuara",
+  "collections": [
+    {
+      "collectionName": "Objetos",
+      "type": "object",
+      "properties": [
+        {
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "GUID": "91bf0426-8b11-459e-8827-1e6ef2480c80",
+          "required": true,
+          "primaryKey": true,
+          "name": "id_objetos",
+          "error": {},
+          "childRelationships": [
+            "8fdb3dad-910c-4f14-8e16-7f850a6012b0"
+          ]
+        },
+        {
+          "name": "id_usuario",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "GUID": "dae15466-b2b4-4590-ad93-d32025d0aeeb",
+          "required": true,
+          "error": {},
+          "relationshipType": "Foreign Key",
+          "foreignCollection": "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+          "foreignField": [
+            "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+            "e95e8b99-e219-474f-af3d-9ac5d018df8b"
+          ],
+          "parentRelationship": "8c5bf0c0-d529-4de5-a1ca-2904da16ec64"
+        },
+        {
+          "name": "nombre_objeto",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "17e866e5-3337-462c-8c20-27c5a1b25dd4",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "descripcion_fisica",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "38d6d024-6497-4750-9e72-fe4e8be56ec6",
+          "required": true,
+          "error": {}
+        },
+        {
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "558cdee6-4ec0-41a7-922d-ee5ed5fc8e3e",
+          "name": "ubicacion_habitual",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "categoria",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "required": true,
+          "GUID": "39f3ac72-8da8-443f-a6e2-ed8e3406bcda",
+          "primaryKey": false,
+          "error": {}
+        },
+        {
+          "name": "imagenes_referencia",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "objectId",
+              "error": {},
+              "GUID": "5021ccae-08a2-4c7c-b33c-5cd47c9ecb24",
+              "arrayItem": true,
+              "displayName": "id_imagen"
+            },
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "0341d913-916f-48b9-a460-05b164aba0b5",
+              "arrayItem": true,
+              "displayName": "ruta_archivo",
+              "error": {}
+            },
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "date",
+              "primaryKey": false,
+              "error": {},
+              "GUID": "03eca1f9-4c8c-4b5a-ab4d-661a2ec2474e",
+              "arrayItem": true,
+              "displayName": "fecha_captura"
+            }
+          ],
+          "additionalItems": true,
+          "GUID": "665f7391-989f-4e4b-8798-2cebe23906b8",
+          "required": true,
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "be31b71a-67f0-4952-8918-62ef535d7ff9"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "a5d7f861-c23a-48cf-8b2e-d9ea4515702c",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "bucketId": "491ab68f-deb1-47a2-8e94-7e8053a15ec5"
+    },
+    {
+      "collectionName": "Escaneos",
+      "type": "object",
+      "properties": [
+        {
+          "name": "id_escaneo",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "GUID": "9851c3f1-d909-4084-875d-bb197d35bb75",
+          "primaryKey": true,
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "id_usuario",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "GUID": "5df14621-4a34-45b4-b9fb-086bad03480e",
+          "required": true,
+          "error": {},
+          "relationshipType": "Foreign Key",
+          "foreignCollection": "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+          "foreignField": [
+            "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+            "e95e8b99-e219-474f-af3d-9ac5d018df8b"
+          ],
+          "parentRelationship": "5afb8f32-1498-42c8-a69c-55af6d692006"
+        },
+        {
+          "name": "id_dispositivo",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "GUID": "d434455f-20c2-4379-ba42-3057aacfdb45",
+          "required": true,
+          "error": {},
+          "childRelationships": [
+            "37708ca8-1be8-41a0-9a26-9498eec3eda8"
+          ],
+          "relationshipType": "Foreign Key",
+          "foreignCollection": "602d6ec8-ba37-4b36-9444-c1723709c377",
+          "foreignField": [
+            "602d6ec8-ba37-4b36-9444-c1723709c377",
+            "ee479f7f-161b-4707-8464-198936f67e1d"
+          ],
+          "parentRelationship": "59f1ffe2-99e6-4c97-9b5b-11384d9add1e"
+        },
+        {
+          "name": "id_ambiente",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "required": true,
+          "GUID": "84c40f3a-3938-4b3b-9f54-aab63e258df3",
+          "error": {},
+          "relationshipType": "Foreign Key",
+          "foreignCollection": "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+          "foreignField": [
+            "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+            "10e0bce5-ec83-40e9-8721-4aac48f4c76a",
+            "47453a43-adce-48ef-ab04-13ef19d2b5d3"
+          ],
+          "parentRelationship": "b7c79112-61c0-4a04-963e-5f107ca265de"
+        },
+        {
+          "name": "fecha_hora",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "date",
+          "primaryKey": false,
+          "GUID": "ebaeb4b1-f41f-4c96-9184-c83c58b61545",
+          "required": false,
+          "error": {}
+        },
+        {
+          "name": "nivel_iluminacion",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "4ac77b33-9760-40ae-804d-d1705d41b712",
+          "error": {}
+        },
+        {
+          "name": "detecciones",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "objectId",
+              "error": {},
+              "GUID": "32d6c71c-b3aa-439d-aa61-309f7bc0a9ea",
+              "arrayItem": true,
+              "displayName": "id_deteccion",
+              "relationshipType": "Foreign Key",
+              "foreignCollection": "a5d7f861-c23a-48cf-8b2e-d9ea4515702c",
+              "foreignField": [
+                "a5d7f861-c23a-48cf-8b2e-d9ea4515702c",
+                "91bf0426-8b11-459e-8827-1e6ef2480c80"
+              ],
+              "parentRelationship": "8fdb3dad-910c-4f14-8e16-7f850a6012b0"
+            },
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "objectId",
+              "error": {},
+              "GUID": "7f95419b-7f6b-4d39-b335-f097301054ec",
+              "displayName": "id_objeto",
+              "arrayItem": true
+            },
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "a9a17c20-038b-4099-b1e2-816f4d5ca311",
+              "arrayItem": true,
+              "displayName": "procentaje_certeza",
+              "mode": "double",
+              "error": {}
+            },
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "57bb6ae8-a825-4043-bb83-24bca9c20d6f",
+              "arrayItem": true,
+              "displayName": "mensaje_audio",
+              "error": {}
+            }
+          ],
+          "additionalItems": true,
+          "GUID": "98dc38b0-dc30-44e6-afd4-e8f6184985ce",
+          "required": true,
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "9d1c94b5-0e7f-484c-8904-94a2081abb76"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "fa8a73f3-3920-4f35-973a-d58f2641f6c3",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "bucketId": "491ab68f-deb1-47a2-8e94-7e8053a15ec5"
+    },
+    {
+      "collectionName": "Usuarios",
+      "type": "object",
+      "properties": [
+        {
+          "name": "id_usuario",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "GUID": "e95e8b99-e219-474f-af3d-9ac5d018df8b",
+          "required": true,
+          "error": {},
+          "childRelationships": [
+            "8c5bf0c0-d529-4de5-a1ca-2904da16ec64",
+            "5afb8f32-1498-42c8-a69c-55af6d692006"
+          ]
+        },
+        {
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "efe3bf68-9fac-454a-af47-8e70aa9de9da",
+          "name": "nombre_apellido",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "correo",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "45bbfe48-bef3-4044-8781-eea289479d9b",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "contrasena",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "60f5c007-94d5-4fac-9b4c-80561d79f9b5",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "tipo_discapacidad",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "c62d8806-461f-4615-a8dd-549c98e14a3a",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "fecha_registro",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "date",
+          "primaryKey": false,
+          "GUID": "c32b656b-42a8-4e1f-9dfe-7defa67d59e1",
+          "required": true,
+          "error": {}
+        },
+        {
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "objectId",
+              "error": {},
+              "GUID": "fb96c50d-ee97-44f1-9e19-8d86051e236b",
+              "arrayItem": true,
+              "displayName": "id_dispositivo",
+              "relationshipType": "Foreign Key",
+              "foreignCollection": "fa8a73f3-3920-4f35-973a-d58f2641f6c3",
+              "foreignField": [
+                "fa8a73f3-3920-4f35-973a-d58f2641f6c3",
+                "d434455f-20c2-4379-ba42-3057aacfdb45"
+              ],
+              "parentRelationship": "37708ca8-1be8-41a0-9a26-9498eec3eda8"
+            },
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "date",
+              "primaryKey": false,
+              "error": {},
+              "GUID": "30265e7f-73a8-4dc1-89b8-579f5730e7f2",
+              "arrayItem": true,
+              "displayName": "fecha_vinculacion"
+            },
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "f9849b35-b4cb-4589-b09a-a68395f471be",
+              "arrayItem": true,
+              "displayName": "estado_vinculacion",
+              "error": {}
+            }
+          ],
+          "additionalItems": true,
+          "GUID": "5b69c604-617d-44f1-ab25-1318aae69599",
+          "required": true,
+          "name": "dispositivos_vinculados",
+          "error": {}
+        },
+        {
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "objectId",
+              "GUID": "47453a43-adce-48ef-ab04-13ef19d2b5d3",
+              "arrayItem": true,
+              "displayName": "id_ambiente",
+              "error": {},
+              "childRelationships": [
+                "b7c79112-61c0-4a04-963e-5f107ca265de"
+              ]
+            },
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "error": {},
+              "GUID": "8df86eee-c43c-4109-95fd-7999f12a3ec4",
+              "arrayItem": true,
+              "primaryKey": false,
+              "displayName": "nombre_ambiente"
+            }
+          ],
+          "additionalItems": true,
+          "GUID": "10e0bce5-ec83-40e9-8721-4aac48f4c76a",
+          "required": true,
+          "name": "ambientes",
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "aea15b79-9165-45a8-b2b0-8c19a90b718a"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "bucketId": "491ab68f-deb1-47a2-8e94-7e8053a15ec5"
+    },
+    {
+      "collectionName": "Dispositivos",
+      "type": "object",
+      "properties": [
+        {
+          "name": "id_dispositivo",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "required": true,
+          "GUID": "ee479f7f-161b-4707-8464-198936f67e1d",
+          "primaryKey": true,
+          "error": {},
+          "childRelationships": [
+            "59f1ffe2-99e6-4c97-9b5b-11384d9add1e"
+          ]
+        },
+        {
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "793bec18-b37e-4a8b-a18a-52ae60361f48",
+          "name": "nombre_dispositivo",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "tipo_dispositivo",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "50c1702d-75db-40fc-9163-ded16eed1a3d",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "estado_conexion",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "9cfe01e6-b39a-4bb7-8387-9eaf4668316e",
+          "required": true,
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "b4930884-c908-4201-9187-95a068985f93"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "602d6ec8-ba37-4b36-9444-c1723709c377",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "bucketId": "491ab68f-deb1-47a2-8e94-7e8053a15ec5"
+    }
+  ],
+  "buckets": [
+    {
+      "name": "Visuara",
+      "type": "bucket",
+      "collectionIds": [
+        "a5d7f861-c23a-48cf-8b2e-d9ea4515702c",
+        "fa8a73f3-3920-4f35-973a-d58f2641f6c3",
+        "602d6ec8-ba37-4b36-9444-c1723709c377",
+        "c93874eb-6fa5-46d9-9de6-95d7fb1de623"
+      ],
+      "backgroundColor": {
+        "r": 129,
+        "g": 212,
+        "b": 250,
+        "a": 1
+      },
+      "show": true,
+      "isActivated": true,
+      "GUID": "491ab68f-deb1-47a2-8e94-7e8053a15ec5",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    }
+  ],
+  "views": [],
+  "relationships": [
+    {
+      "name": "fk_Usuarios_id_usuario_to_Objetos_id_usuario",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+          "e95e8b99-e219-474f-af3d-9ac5d018df8b"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "a5d7f861-c23a-48cf-8b2e-d9ea4515702c",
+          "dae15466-b2b4-4590-ad93-d32025d0aeeb"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+      "childCollection": "a5d7f861-c23a-48cf-8b2e-d9ea4515702c",
+      "GUID": "8c5bf0c0-d529-4de5-a1ca-2904da16ec64",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "be852c25-0970-4178-8087-d9d2becf150d",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1112.0319716061822,
+            "y": 1188.4957632938547
+          },
+          {
+            "x": 1146.2162514187576,
+            "y": 1188.4957632938547
+          },
+          {
+            "x": 1146.2162514187576,
+            "y": 1157.5467927237353
+          },
+          {
+            "x": 1180.4005312313327,
+            "y": 1157.5467927237353
+          }
+        ],
+        "sides": [
+          "right",
+          "left"
+        ]
+      }
+    },
+    {
+      "name": "fk_Escaneos_id_dispositivo_to_Usuarios_dispositivos_vinculados.[0]",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "fa8a73f3-3920-4f35-973a-d58f2641f6c3",
+          "d434455f-20c2-4379-ba42-3057aacfdb45"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+          "5b69c604-617d-44f1-ab25-1318aae69599",
+          "fb96c50d-ee97-44f1-9e19-8d86051e236b"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "fa8a73f3-3920-4f35-973a-d58f2641f6c3",
+      "childCollection": "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+      "GUID": "37708ca8-1be8-41a0-9a26-9498eec3eda8",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "80d8c7e2-0528-4565-9bb8-af7a081caa8f",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1180.4005312313327,
+            "y": 1170.8467927237352
+          },
+          {
+            "x": 1128.933582672958,
+            "y": 1170.8467927237352
+          },
+          {
+            "x": 1128.933582672958,
+            "y": 1412.0666992187496
+          },
+          {
+            "x": 1077.466634114583,
+            "y": 1412.0666992187496
+          }
+        ],
+        "sides": [
+          "left",
+          "right"
+        ]
+      }
+    },
+    {
+      "name": "fk_Usuarios_id_usuario_to_Escaneos_id_usuario",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+          "e95e8b99-e219-474f-af3d-9ac5d018df8b"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "fa8a73f3-3920-4f35-973a-d58f2641f6c3",
+          "5df14621-4a34-45b4-b9fb-086bad03480e"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+      "childCollection": "fa8a73f3-3920-4f35-973a-d58f2641f6c3",
+      "GUID": "5afb8f32-1498-42c8-a69c-55af6d692006",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "d0d7af58-7f38-41fb-9d3d-ce2a8973810a",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1077.466634114583,
+            "y": 1458.2666992187496
+          },
+          {
+            "x": 1128.933582672958,
+            "y": 1458.2666992187496
+          },
+          {
+            "x": 1128.933582672958,
+            "y": 1237.3467927237352
+          },
+          {
+            "x": 1180.4005312313327,
+            "y": 1237.3467927237352
+          }
+        ],
+        "sides": [
+          "right",
+          "left"
+        ]
+      }
+    },
+    {
+      "name": "fk_Dispositivos_id_dispositivo_to_Escaneos_id_dispositivo",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "602d6ec8-ba37-4b36-9444-c1723709c377",
+          "ee479f7f-161b-4707-8464-198936f67e1d"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "fa8a73f3-3920-4f35-973a-d58f2641f6c3",
+          "d434455f-20c2-4379-ba42-3057aacfdb45"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "602d6ec8-ba37-4b36-9444-c1723709c377",
+      "childCollection": "fa8a73f3-3920-4f35-973a-d58f2641f6c3",
+      "GUID": "59f1ffe2-99e6-4c97-9b5b-11384d9add1e",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "afd002d5-8013-4687-bd7e-db06803ebd57",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1077.466634114583,
+            "y": 1550.6666992187495
+          },
+          {
+            "x": 1136.6592610677076,
+            "y": 1550.6666992187495
+          },
+          {
+            "x": 1136.6592610677076,
+            "y": 1493.4814453124964
+          },
+          {
+            "x": 1195.8518880208323,
+            "y": 1493.4814453124964
+          }
+        ],
+        "sides": [
+          "right",
+          "left"
+        ]
+      }
+    },
+    {
+      "name": "fk_Usuarios_ambientes.[0]_to_Escaneos_id_ambiente",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+          "10e0bce5-ec83-40e9-8721-4aac48f4c76a",
+          "47453a43-adce-48ef-ab04-13ef19d2b5d3"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "fa8a73f3-3920-4f35-973a-d58f2641f6c3",
+          "84c40f3a-3938-4b3b-9f54-aab63e258df3"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+      "childCollection": "fa8a73f3-3920-4f35-973a-d58f2641f6c3",
+      "GUID": "b7c79112-61c0-4a04-963e-5f107ca265de",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "194ae57f-3ba4-4b7d-8735-7fd1e8bdd22e",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1077.466634114583,
+            "y": 1504.4666992187495
+          },
+          {
+            "x": 1128.933582672958,
+            "y": 1504.4666992187495
+          },
+          {
+            "x": 1128.933582672958,
+            "y": 1303.8467927237352
+          },
+          {
+            "x": 1180.4005312313327,
+            "y": 1303.8467927237352
+          }
+        ],
+        "sides": [
+          "right",
+          "left"
+        ]
+      }
+    },
+    {
+      "name": "fk_Objetos_id_objetos_to_Escaneos_detecciones.[0]",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "a5d7f861-c23a-48cf-8b2e-d9ea4515702c",
+          "91bf0426-8b11-459e-8827-1e6ef2480c80"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "fa8a73f3-3920-4f35-973a-d58f2641f6c3",
+          "98dc38b0-dc30-44e6-afd4-e8f6184985ce",
+          "32d6c71c-b3aa-439d-aa61-309f7bc0a9ea"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "a5d7f861-c23a-48cf-8b2e-d9ea4515702c",
+      "childCollection": "fa8a73f3-3920-4f35-973a-d58f2641f6c3",
+      "GUID": "8fdb3dad-910c-4f14-8e16-7f850a6012b0",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "63ca1463-7395-474f-99e9-8693c84c6d30",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 922.4666341145829,
+            "y": 1365.8666992187495
+          },
+          {
+            "x": 922.4666341145829,
+            "y": 1334.9624380985401
+          },
+          {
+            "x": 950.1826524697576,
+            "y": 1334.9624380985401
+          },
+          {
+            "x": 950.1826524697576,
+            "y": 1304.0581769783305
+          }
+        ],
+        "sides": [
+          "top",
+          "bottom"
+        ]
+      }
+    }
+  ],
+  "users": [],
+  "diagramViews": [],
+  "idToNameHashTable": {
+    "a5d7f861-c23a-48cf-8b2e-d9ea4515702c": "Objetos",
+    "91bf0426-8b11-459e-8827-1e6ef2480c80": "id_objetos",
+    "dae15466-b2b4-4590-ad93-d32025d0aeeb": "id_usuario",
+    "39f3ac72-8da8-443f-a6e2-ed8e3406bcda": "categoria",
+    "665f7391-989f-4e4b-8798-2cebe23906b8": "imagenes_referencia",
+    "fa8a73f3-3920-4f35-973a-d58f2641f6c3": "Escaneos",
+    "9851c3f1-d909-4084-875d-bb197d35bb75": "id_escaneo",
+    "5df14621-4a34-45b4-b9fb-086bad03480e": "id_usuario",
+    "d434455f-20c2-4379-ba42-3057aacfdb45": "id_dispositivo",
+    "84c40f3a-3938-4b3b-9f54-aab63e258df3": "id_ambiente",
+    "ebaeb4b1-f41f-4c96-9184-c83c58b61545": "fecha_hora",
+    "4ac77b33-9760-40ae-804d-d1705d41b712": "nivel_iluminacion",
+    "98dc38b0-dc30-44e6-afd4-e8f6184985ce": "detecciones",
+    "c93874eb-6fa5-46d9-9de6-95d7fb1de623": "Usuarios",
+    "e95e8b99-e219-474f-af3d-9ac5d018df8b": "id_usuario",
+    "efe3bf68-9fac-454a-af47-8e70aa9de9da": "nombre_apellido",
+    "45bbfe48-bef3-4044-8781-eea289479d9b": "correo",
+    "60f5c007-94d5-4fac-9b4c-80561d79f9b5": "contrasena",
+    "c62d8806-461f-4615-a8dd-549c98e14a3a": "tipo_discapacidad",
+    "c32b656b-42a8-4e1f-9dfe-7defa67d59e1": "fecha_registro",
+    "5b69c604-617d-44f1-ab25-1318aae69599": "dispositivos_vinculados",
+    "602d6ec8-ba37-4b36-9444-c1723709c377": "Dispositivos",
+    "ee479f7f-161b-4707-8464-198936f67e1d": "id_dispositivo",
+    "793bec18-b37e-4a8b-a18a-52ae60361f48": "nombre_dispositivo",
+    "50c1702d-75db-40fc-9163-ded16eed1a3d": "tipo_dispositivo",
+    "9cfe01e6-b39a-4bb7-8387-9eaf4668316e": "estado_conexion",
+    "17e866e5-3337-462c-8c20-27c5a1b25dd4": "nombre_objeto",
+    "38d6d024-6497-4750-9e72-fe4e8be56ec6": "descripcion_fisica",
+    "10e0bce5-ec83-40e9-8721-4aac48f4c76a": "ambientes",
+    "d3b59f4d-097a-4c6c-9bff-806951ee7035": "id_categoria",
+    "2ad0d3ad-86ab-4e93-8199-81b88f0564c6": "nombre_categoria",
+    "558cdee6-4ec0-41a7-922d-ee5ed5fc8e3e": "ubicacion_habitual",
+    "8c5bf0c0-d529-4de5-a1ca-2904da16ec64": "fk_Usuarios_id_usuario_to_Objetos_id_usuario",
+    "37708ca8-1be8-41a0-9a26-9498eec3eda8": "fk_Escaneos_id_dispositivo_to_Usuarios_dispositivos_vinculados.[0]",
+    "5afb8f32-1498-42c8-a69c-55af6d692006": "fk_Usuarios_id_usuario_to_Escaneos_id_usuario",
+    "59f1ffe2-99e6-4c97-9b5b-11384d9add1e": "fk_Dispositivos_id_dispositivo_to_Escaneos_id_dispositivo",
+    "b7c79112-61c0-4a04-963e-5f107ca265de": "fk_Usuarios_ambientes.[0]_to_Escaneos_id_ambiente",
+    "8fdb3dad-910c-4f14-8e16-7f850a6012b0": "fk_Objetos_id_objetos_to_Escaneos_detecciones.[0]",
+    "491ab68f-deb1-47a2-8e94-7e8053a15ec5": "Visuara"
+  },
+  "definitions": {
+    "type": "definitions",
+    "properties": [],
+    "GUID": "512ec2ea-b003-4f05-91f5-33793154edcb"
+  },
+  "polyglotDefinitions": {
+    "type": "polyglotDefinitions",
+    "properties": [],
+    "GUID": "cb08d90e-c966-414e-9bad-67db9a12fc66"
+  },
+  "externalDefinitions": {
+    "type": "externalDefinitions",
+    "properties": [],
+    "GUID": "9365c5f4-7d26-4c2b-b4f5-17e602d5ae7f"
+  },
+  "sources": [],
+  "decorativeSymbols": [],
+  "businessGlossaries": [],
+  "businessGlossaryTerms": [],
+  "dbVersion": "v8.x",
+  "dbVendor": "MongoDB",
+  "appTarget": "MONGODB",
+  "creationTS": "2026-11-22T23:32:41.613Z",
+  "GUID": "d7ac461b-7be4-4d85-86ff-8b201a8e131c",
+  "isLineageEnabled": false,
+  "hackoladeMeta": {
+    "validationErrors": {
+      "modelName": false
+    }
+  },
+  "lastModifTS": "2026-11-28T18:55:09.926Z",
+  "persistenceSchemaVersion": "9",
+  "isCreatedByPlugin": true,
+  "pluginInformation": {
+    "pluginEngineVersion": "1.0.0"
+  },
+  "applicationInformation": {
+    "version": "9.0.2"
+  },
+  "settings": {
+    "centralPane": {
+      "dbLevel": {
+        "erd": [
+          {
+            "GUID": "a5d7f861-c23a-48cf-8b2e-d9ea4515702c",
+            "x": 788.333333333333,
+            "y": 1072.9333496093789,
+            "width": 323.69863827284917,
+            "height": 231.12482736895169,
+            "color": {}
+          },
+          {
+            "GUID": "fa8a73f3-3920-4f35-973a-d58f2641f6c3",
+            "x": 767.4666341145829,
+            "y": 1365.8666992187495,
+            "width": 310,
+            "height": 231,
+            "color": {}
+          },
+          {
+            "GUID": "c93874eb-6fa5-46d9-9de6-95d7fb1de623",
+            "x": 1180.4005312313327,
+            "y": 1104.3467927237352,
+            "width": 295,
+            "height": 266,
+            "color": {}
+          },
+          {
+            "GUID": "602d6ec8-ba37-4b36-9444-c1723709c377",
+            "x": 1195.8518880208323,
+            "y": 1441.4814453124964,
+            "width": 256,
+            "height": 104,
+            "color": {}
+          }
+        ],
+        "erdDefinitions": {
+          "erd": [],
+          "rootPath": [],
+          "entities": [],
+          "decorativeSymbols": []
+        },
+        "buckets": [
+          {
+            "x": 703.4666341145829,
+            "y": 1008.9333496093789,
+            "GUID": "491ab68f-deb1-47a2-8e94-7e8053a15ec5"
+          }
+        ],
+        "collapsedNodes": [],
+        "activeRelationship": "",
+        "activeRelationshipFields": {
+          "childField": [],
+          "parentField": []
+        },
+        "selectedCollections": [],
+        "displayColorPicker": false,
+        "graphView": {
+          "erd": [],
+          "buckets": [],
+          "decorativeSymbols": [],
+          "forceLayout": true,
+          "defaultLinkLength": 300,
+          "options": []
+        },
+        "diagramViews": [],
+        "decorativeSymbols": [],
+        "nestedCollectionsLayout": "horizontal",
+        "options": [
+          {
+            "autoWidth": false,
+            "autoHeight": false,
+            "GUID": "a5d7f861-c23a-48cf-8b2e-d9ea4515702c"
+          }
+        ],
+        "relationshipUpdateDisabled": false
+      },
+      "collectionLevel": {},
+      "changed": false
+    },
+    "dtDiagram": {
+      "collapsedNodes": [],
+      "shouldDistributeCollections": false
+    }
+  }
+}
