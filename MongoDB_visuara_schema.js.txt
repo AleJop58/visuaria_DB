@@ -1,0 +1,229 @@
+use ('Visuara');
+
+db.createCollection("Objetos", {
+    "validator": {
+        "$jsonSchema": {
+            "bsonType": "object",
+            "title": "Objetos",
+            "properties": {
+                "_id": {
+                    "bsonType": "objectId"
+                },
+                "id_objetos": {
+                    "bsonType": "objectId"
+                },
+                "id_usuario": {
+                    "bsonType": "objectId"
+                },
+                "nombre_objeto": {
+                    "bsonType": "string"
+                },
+                "descripcion_fisica": {
+                    "bsonType": "string"
+                },
+                "ubicacion_habitual": {
+                    "bsonType": "string"
+                },
+                "categoria": {
+                    "bsonType": "string"
+                },
+                "imagenes_referencia": {
+                    "bsonType": "array",
+                    "additionalItems": true,
+                    "items": [
+                        {
+                            "bsonType": "objectId"
+                        },
+                        {
+                            "bsonType": "string"
+                        },
+                        {
+                            "bsonType": "date"
+                        }
+                    ]
+                }
+            },
+
+            "required": [
+                "id_objetos",
+                "id_usuario",
+                "nombre_objeto",
+                "descripcion_fisica",
+                "ubicacion_habitual",
+                "categoria",
+                "imagenes_referencia"
+            ]
+        }
+    },
+});
+
+
+
+
+db.createCollection("Escaneos", {
+
+    "validator": {
+        "$jsonSchema": {
+            "bsonType": "object",
+            "title": "Escaneos",
+            "properties": {
+                "_id": {
+                    "bsonType": "objectId"
+                },
+                "id_escaneo": {
+                    "bsonType": "objectId"
+                },
+                "id_usuario": {
+                    "bsonType": "objectId"
+                },
+                "id_dispositivo": {
+                    "bsonType": "objectId"
+                },
+                "id_ambiente": {
+                    "bsonType": "objectId"
+                },
+                "fecha_hora": {
+                    "bsonType": "date"
+                },
+                "nivel_iluminacion": {
+                    "bsonType": "string"
+                },
+                "detecciones": {
+                    "bsonType": "array",
+                    "additionalItems": true,
+                    "items": [
+                        {
+                            "bsonType": "objectId"
+                        },
+                        {
+                            "bsonType": "objectId"
+                        },
+                        {
+                            "bsonType": "double"
+                        },
+                        {
+                            "bsonType": "string"
+                        }
+                    ]
+                }
+            },
+
+            "required": [
+                "id_escaneo",
+                "id_usuario",
+                "id_dispositivo",
+                "id_ambiente",
+                "detecciones"
+            ]
+        }
+    },
+});
+
+
+
+
+db.createCollection("Usuarios", {
+    "validator": {
+        "$jsonSchema": {
+            "bsonType": "object",
+            "title": "Usuarios",
+            "properties": {
+                "_id": {
+                    "bsonType": "objectId"
+                },
+                "id_usuario": {
+                    "bsonType": "objectId"
+                },
+                "nombre_apellido": {
+                    "bsonType": "string"
+                },
+                "correo": {
+                    "bsonType": "string"
+                },
+                "contrasena": {
+                    "bsonType": "string"
+                },
+                "tipo_discapacidad": {
+                    "bsonType": "string"
+                },
+                "fecha_registro": {
+                    "bsonType": "date"
+                },
+                "dispositivos_vinculados": {
+                    "bsonType": "array",
+                    "additionalItems": true,
+                    "items": [
+                        {
+                            "bsonType": "objectId"
+                        },
+                        {
+                            "bsonType": "date"
+                        },
+                        {
+                            "bsonType": "string"
+                        }
+                    ]
+                },
+                "ambientes": {
+                    "bsonType": "array",
+                    "additionalItems": true,
+                    "items": [
+                        {
+                            "bsonType": "objectId"
+                        },
+                        {
+                            "bsonType": "string"
+                        }
+                    ]
+                }
+            },
+
+            "required": [
+                "id_usuario",
+                "nombre_apellido",
+                "correo",
+                "contrasena",
+                "tipo_discapacidad",
+                "fecha_registro",
+                "dispositivos_vinculados",
+                "ambientes"
+            ]
+        }
+    },
+});
+
+
+
+
+db.createCollection("Dispositivos", {
+    "validator": {
+        "$jsonSchema": {
+            "bsonType": "object",
+            "title": "Dispositivos",
+            "properties": {
+                "_id": {
+                    "bsonType": "objectId"
+                },
+                "id_dispositivo": {
+                    "bsonType": "objectId"
+                },
+                "nombre_dispositivo": {
+                    "bsonType": "string"
+                },
+                "tipo_dispositivo": {
+                    "bsonType": "string"
+                },
+                "estado_conexion": {
+                    "bsonType": "string"
+                }
+            },
+
+            "required": [
+                "id_dispositivo",
+                "nombre_dispositivo",
+                "tipo_dispositivo",
+                "estado_conexion"
+            ]
+        }
+    },
+});
