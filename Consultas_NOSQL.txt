@@ -1,0 +1,252 @@
+
+// ============================================================
+// ESTUDIANTE 1 — CATÁLOGO DE OBJETOS
+// ============================================================
+
+// CONSULTA 01 — Buscar objetos por categoría.
+// Muestra hasta diez objetos de la categoría Llaves y su ubicación habitual.
+{
+  use('Visuara');
+
+  console.log("01. Objetos por categoría");
+  console.log(db.Objetos.find(
+    { categoria: "Llaves" },
+    { _id: 0, id_objetos: 1, nombre_objeto: 1, ubicacion_habitual: 1 }
+  ).sort({ nombre_objeto: 1, id_objetos: 1 }).limit(10).toArray());
+}
+
+// CONSULTA 02 — Contar objetos por categoría.
+// Agrupa las pertenencias por categoría y ordena de mayor a menor cantidad.
+{
+  use('Visuara');
+
+  console.log("02. Cantidad de objetos por categoría");
+  console.log(db.Objetos.aggregate([
+    {
+      $group: {
+        _id: "$categoria",
+        cantidad_objetos: { $sum: 1 }
+      }
+    },
+    { $sort: { cantidad_objetos: -1, _id: 1 } },
+    {
+      $project: {
+        _id: 0,
+        categoria: "$_id",
+        cantidad_objetos: 1
+      }
+    }
+  ]).toArray());
+}
+
+
+// ============================================================
+// ESTUDIANTE 2 — DISPOSITIVOS
+// ============================================================
+
+// CONSULTA 03 — Listar dispositivos conectados.
+// Muestra los equipos con estado Conectado, ordenados por tipo y nombre.
+{
+  use('Visuara');
+
+  console.log("03. Dispositivos conectados");
+  console.log(db.Dispositivos.find(
+    { estado_conexion: "Conectado" },
+    { _id: 0, id_dispositivo: 1, nombre_dispositivo: 1, tipo_dispositivo: 1 }
+  ).sort({ tipo_dispositivo: 1, nombre_dispositivo: 1 }).toArray());
+}
+
+// CONSULTA 04 — Contar dispositivos por tipo y estado.
+// Cuenta los equipos de cada combinación, como smartphones conectados.
+{
+  use('Visuara');
+
+  console.log("04. Cantidad de dispositivos por tipo y estado");
+  console.log(db.Dispositivos.aggregate([
+    {
+      $group: {
+        _id: {
+          tipo: "$tipo_dispositivo",
+          estado: "$estado_conexion"
+        },
+        cantidad_dispositivos: { $sum: 1 }
+      }
+    },
+    { $sort: { "_id.tipo": 1, cantidad_dispositivos: -1, "_id.estado": 1 } },
+    {
+      $project: {
+        _id: 0,
+        tipo_dispositivo: "$_id.tipo",
+        estado_conexion: "$_id.estado",
+        cantidad_dispositivos: 1
+      }
+    }
+  ]).toArray());
+}
+
+
+// ============================================================
+// ESTUDIANTE 3 — USUARIOS Y ACTIVIDAD
+// ============================================================
+
+// CONSULTA 05 — Listar usuarios con un ambiente registrado.
+// Comprueba que ambientes[0] contenga el ObjectId del ambiente.
+{
+  use('Visuara');
+
+  console.log("05. Usuarios con ambiente registrado");
+  console.log(db.Usuarios.find(
+    { "ambientes.0": { $type: "objectId" } },
+    { _id: 0, id_usuario: 1, nombre_apellido: 1, fecha_registro: 1 }
+  ).sort({ nombre_apellido: 1, id_usuario: 1 }).toArray());
+}
+
+// CONSULTA 06 — Obtener los cinco usuarios con más escaneos.
+// Cuenta los escaneos por usuario durante noviembre de 2026, en hora de Lima.
+{
+  use('Visuara');
+
+  console.log("06. Usuarios con más escaneos en noviembre");
+  console.log(db.Escaneos.aggregate([
+    {
+      $match: {
+        fecha_hora: {
+          $gte: ISODate("2026-11-01T00:00:00-05:00"),
+          $lt: ISODate("2026-12-01T00:00:00-05:00")
+        }
+      }
+    },
+    {
+      $group: {
+        _id: "$id_usuario",
+        cantidad_escaneos: { $sum: 1 }
+      }
+    },
+    { $sort: { cantidad_escaneos: -1, _id: 1 } },
+    { $limit: 5 },
+    {
+      $project: {
+        _id: 0,
+        id_usuario: "$_id",
+        cantidad_escaneos: 1
+      }
+    }
+  ]).toArray());
+}
+
+
+// ============================================================
+// ESTUDIANTE 4 — HISTORIAL DE ESCANEOS
+// ============================================================
+
+// CONSULTA 07 — Consultar los cinco escaneos más recientes de un usuario.
+// Muestra el ambiente, el dispositivo, la fecha y el nivel de iluminación.
+{
+  use('Visuara');
+
+  const idUsuario = ObjectId("5653554100000000000003e9");
+
+  console.log("07. Escaneos más recientes del usuario");
+  console.log(db.Escaneos.find(
+    {
+      id_usuario: idUsuario,
+      fecha_hora: { $type: "date" }
+    },
+    {
+      _id: 0,
+      id_escaneo: 1,
+      id_ambiente: 1,
+      id_dispositivo: 1,
+      fecha_hora: 1,
+      nivel_iluminacion: 1
+    }
+  ).sort({ fecha_hora: -1, _id: -1 }).limit(5).toArray());
+}
+
+// CONSULTA 08 — Contar escaneos por nivel de iluminación.
+// Agrupa los escaneos con iluminación registrada y muestra el total por nivel.
+{
+  use('Visuara');
+
+  console.log("08. Cantidad de escaneos por nivel de iluminación");
+  console.log(db.Escaneos.aggregate([
+    { $match: { nivel_iluminacion: { $type: "string", $ne: "" } } },
+    {
+      $group: {
+        _id: "$nivel_iluminacion",
+        cantidad_escaneos: { $sum: 1 }
+      }
+    },
+    { $sort: { cantidad_escaneos: -1, _id: 1 } },
+    {
+      $project: {
+        _id: 0,
+        nivel_iluminacion: "$_id",
+        cantidad_escaneos: 1
+      }
+    }
+  ]).toArray());
+}
+
+
+// ============================================================
+// ESTUDIANTE 5 — RECONOCIMIENTO Y UBICACIÓN
+// ============================================================
+
+// CONSULTA 09 — Consultar la última ubicación de un objeto.
+// Busca el objeto en detecciones[1] y devuelve el ambiente del escaneo más reciente.
+{
+  use('Visuara');
+
+  const idUsuario = ObjectId("5653554100000000000003e9");
+  const idObjeto = ObjectId("565355410000000000000fa1");
+
+  console.log("09. Última ubicación registrada del objeto");
+  console.log(db.Escaneos.find(
+    {
+      id_usuario: idUsuario,
+      "detecciones.1": idObjeto,
+      fecha_hora: { $type: "date" }
+    },
+    { _id: 0, id_escaneo: 1, id_ambiente: 1, fecha_hora: 1 }
+  ).sort({ fecha_hora: -1, _id: -1 }).limit(1).toArray());
+}
+
+// CONSULTA 10 — Calcular la certeza promedio por nivel de iluminación.
+// Extrae el porcentaje de detecciones[2] y considera valores de 0 a 100.
+{
+  use('Visuara');
+
+  console.log("10. Certeza promedio por nivel de iluminación");
+  console.log(db.Escaneos.aggregate([
+    {
+      $match: {
+        nivel_iluminacion: { $type: "string", $ne: "" },
+        "detecciones.2": { $type: "double", $gte: 0, $lte: 100 }
+      }
+    },
+    {
+      $project: {
+        _id: 0,
+        nivel_iluminacion: 1,
+        porcentaje_certeza: { $arrayElemAt: ["$detecciones", 2] }
+      }
+    },
+    {
+      $group: {
+        _id: "$nivel_iluminacion",
+        certeza_promedio: { $avg: "$porcentaje_certeza" },
+        escaneos_evaluados: { $sum: 1 }
+      }
+    },
+    { $sort: { certeza_promedio: -1, _id: 1 } },
+    {
+      $project: {
+        _id: 0,
+        nivel_iluminacion: "$_id",
+        certeza_promedio: 1,
+        escaneos_evaluados: 1
+      }
+    }
+  ]).toArray());
+}
